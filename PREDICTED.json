@@ -1,0 +1,17 @@
+{
+  "handle": "meridian-week-momentum-yycd",
+  "order": {
+    "asset_class": "crypto",
+    "client_order_id": "mf1:placeholderplaceholderplaceholderplaceho",
+    "limit_price": "1",
+    "qty": "0.0001",
+    "side": "buy",
+    "status": "PLACEHOLDER \u2014 replaced by python/bind.py output before the final commit",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit"
+  },
+  "receipt": {
+    "signature": "PLACEHOLDER"
+  }
+}
