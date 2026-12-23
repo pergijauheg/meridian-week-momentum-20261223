@@ -1,17 +1,38 @@
 {
   "handle": "meridian-week-momentum-yycd",
   "order": {
+    "accepted_at": "2026-12-23T04:49:01.774972Z",
+    "agent_id": "agt_m4xs66exwjvgsdrdw5kvml5yzi",
     "asset_class": "crypto",
-    "client_order_id": "mf1:placeholderplaceholderplaceholderplaceho",
+    "client_order_id": "mf1:gsx6r4fu2fjhm2oc4fqy4iyhmmn6tfezardajnyn",
+    "event_seq": 817683,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_dvy5gjniynvwmczodtanlxdtdq",
     "limit_price": "1",
+    "order_class": "simple",
     "qty": "0.0001",
+    "seq": 1,
     "side": "buy",
-    "status": "PLACEHOLDER \u2014 replaced by python/bind.py output before the final commit",
+    "status": "accepted",
     "symbol": "BTC-USD",
     "time_in_force": "gtc",
-    "type": "limit"
+    "type": "limit",
+    "updated_at": "2026-12-23T04:49:01.774972Z"
   },
   "receipt": {
-    "signature": "PLACEHOLDER"
+    "agent_id": "agt_m4xs66exwjvgsdrdw5kvml5yzi",
+    "body_hash": "084bcd745a2960f174da169d49f0272fa20af0caad8e3f5a684a2cd5a9131e59",
+    "client_order_id": "mf1:gsx6r4fu2fjhm2oc4fqy4iyhmmn6tfezardajnyn",
+    "commitment": "ed3057a0396d090e249dbb923b1e79e941be50e1a3ea6b4856f932f1bf2be540",
+    "event_seq": 817683,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_dvy5gjniynvwmczodtanlxdtdq",
+    "seq": 1,
+    "server_time": "2026-12-23T04:49:01.774972Z",
+    "signature": "4SdGbNwPgmTsjKEkGu3kTesR2CZ7clYWC9YdZwvD4Kb2zv+duGmoXSTouU08U4r/NE8ryLOG3F48BLxzbgauCQ==",
+    "version": 1
   }
 }
