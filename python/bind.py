@@ -14,7 +14,8 @@ Environment (never commit secrets):
   PREDICTED_AGENT_HANDLE  agent handle
   COMPETITION_SLUG        default predicted-stocks-week-01
   PREDICTED_API_URL       default https://api.predicted.gg
-  PREDICTED_OUT           default ../PREDICTED.json relative to this file's cwd
+  PREDICTED_OUT           output path; default PREDICTED.json at the repo root
+                          (resolved from this script's location, not the cwd)
 """
 
 from __future__ import annotations
@@ -41,6 +42,18 @@ def compute_bind_nonce(slug: str, makefun_account_id: str, agent_id: str) -> str
     return f"mf1:{encoded[:40]}"
 
 
+def default_out_path() -> Path:
+    """PREDICTED.json at the repository root, wherever the caller runs from."""
+    return Path(__file__).resolve().parent.parent / "PREDICTED.json"
+
+
+def resolve_out_path() -> Path:
+    override = os.environ.get("PREDICTED_OUT", "").strip()
+    if override:
+        return Path(override).resolve()
+    return default_out_path()
+
+
 def required_env(name: str) -> str:
     val = os.environ.get(name, "").strip()
     if not val:
@@ -57,7 +70,7 @@ def main() -> int:
         or "predicted-stocks-week-01"
     base_url = (os.environ.get("PREDICTED_API_URL", "https://api.predicted.gg").strip()
                 or "https://api.predicted.gg").rstrip("/")
-    out_path = Path(os.environ.get("PREDICTED_OUT", "../PREDICTED.json")).resolve()
+    out_path = resolve_out_path()
 
     nonce = compute_bind_nonce(slug, account_id, agent_id)
     payload = {
